@@ -1,0 +1,16 @@
+{
+  "short_name": "Aura Reader",
+  "name": "Aura Reader - Trình Đọc PDF & Dịch Thuật",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#08090f",
+  "theme_color": "#8b5cf6",
+  "display": "standalone",
+  "orientation": "any"
+}
