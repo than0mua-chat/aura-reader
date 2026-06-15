@@ -52,13 +52,20 @@ export const TranslationTooltip: React.FC<TranslationTooltipProps> = ({
           result = data.responseData.translatedText;
         } else if (translationEngine === 'gemini' && geminiApiKey) {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`;
+          
+          let promptText = `Bạn là một trợ lý từ điển Anh-Việt cao cấp. Hãy dịch từ hoặc cụm từ sau sang tiếng Việt một cách ngắn gọn, chính xác: "${cleanText}".\n`;
+          if (sentenceContext.trim()) {
+            promptText += `Ngữ cảnh câu chứa từ/cụm từ đó: "${sentenceContext.trim()}". Hãy dựa vào ngữ cảnh này để chọn nghĩa phù hợp nhất (ví dụ: tránh dịch sai các từ đa nghĩa hoặc thuật ngữ chuyên ngành). Nếu phát hiện cụm từ gốc bị lỗi chính tả/typo (ví dụ: 'Principal' thay vì 'Principle' trong ngữ cảnh 'Principal of Security Models'), hãy ưu tiên dịch theo nghĩa đúng của ngữ cảnh học thuật và ghi chú nhẹ bên cạnh.\n`;
+          }
+          promptText += `Yêu cầu định dạng kết quả: Chỉ trả về nghĩa dịch ngắn gọn, súc tích, kèm theo từ loại nếu cần. Không viết lời dẫn hay giải thích dài dòng.`;
+
           const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{
                 parts: [{
-                  text: `Bạn là trợ lý từ điển. Hãy dịch từ/cụm từ tiếng Anh sau sang tiếng Việt một cách ngắn gọn, súc tích, ghi cả từ loại (danh từ, động từ...) nếu có: "${cleanText}"`
+                  text: promptText
                 }]
               }]
             })
